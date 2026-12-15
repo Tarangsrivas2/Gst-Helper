@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+coverage/
+uploads/
+tmp/
+# Never commit real seller data
+real-data/
+*.real.*

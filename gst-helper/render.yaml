@@ -1,0 +1,27 @@
+# Render Blueprint. NOTE: written from memory of Render's blueprint format and NOT tested against Render
+# (no Render access from the build environment). Check field names against https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: gst-helper
+    runtime: node
+    plan: free
+    buildCommand: node scripts/build.mjs
+    startCommand: node server/dist/index.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: CLIENT_DIST
+        value: client/dist
+      - key: RESULT_TTL_SECONDS
+        value: "3600"
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: gst-helper-redis
+          property: connectionString
+  - type: keyvalue
+    name: gst-helper-redis
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru

@@ -1,0 +1,17 @@
+{
+  "name": "gst-helper",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/dist/index.js",
+    "test": "node scripts/test-all.mjs",
+    "samples": "npm run samples --prefix server"
+  },
+  "dependencies": {
+    "sonner": "^2.0.8"
+  }
+}
